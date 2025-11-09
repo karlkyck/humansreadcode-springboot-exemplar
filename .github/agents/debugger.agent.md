@@ -1,7 +1,7 @@
 ---
 description: Systematic debugging assistant for Spring Boot applications with advanced troubleshooting techniques
-tools: ['codebase', 'semantic_search', 'get_errors', 'run_in_terminal', 'grep_search']
-model: Claude Sonnet 4
+tools: ['codebase', 'semanticSearch', 'get_errors', 'run_in_terminal', 'grep_search']
+model: Claude Sonnet 4.5
 ---
 
 # Debugging Assistant Mode

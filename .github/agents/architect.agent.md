@@ -1,7 +1,7 @@
 ---
 description: Generate an implementation plan for new features or refactoring existing code
-tools: ['codebase', 'semantic_search', 'file_search', 'grep_search']
-model: Claude Sonnet 4
+tools: ['search/codebase', 'search/fileSearch', 'search/textSearch']
+model: GPT-5
 ---
 
 # Architecture Planning Mode

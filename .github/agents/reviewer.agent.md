@@ -1,7 +1,7 @@
 ---
 description: Comprehensive code review mode focusing on Spring Boot and Spring Modulith best practices
 tools: ['codebase', 'semantic_search', 'get_errors', 'grep_search']
-model: Claude Sonnet 4
+model: Claude Sonnet 4.5
 ---
 
 # Code Review Mode

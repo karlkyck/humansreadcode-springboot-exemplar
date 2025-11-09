@@ -1,7 +1,7 @@
 ---
-mode: 'agent'
-model: Claude Sonnet 4
-tools: ['codebase', 'semantic_search', 'get_errors']
+agent: 'agent'
+model: Claude Sonnet 4.5
+tools: ['search/codebase', 'search/textSearch', 'search/readFile']
 description: 'Perform comprehensive code review following project standards'
 ---
 
