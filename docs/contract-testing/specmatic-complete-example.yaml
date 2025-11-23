@@ -1,0 +1,44 @@
+version: 2
+contracts:
+  - git:
+      url: https://azure.com/XNSio/XNSIO/_git/petstore-contracts
+      branch: main
+    provides:
+      - com/petstore/store.yaml
+    consumes:
+      - com/petstore/payment.yaml
+
+auth:
+  bearer-file: central_repo_auth_token.txt
+
+pipeline:
+  provider: azure
+  organization: XNSio
+  project: XNSIO
+  definitionId: 4
+
+environments:
+  staging:
+    baseurls:
+      auth.spec: http://localhost:8080
+    variables:
+      username: jackie
+      password: PaSsWoRd
+
+hooks:
+  hook_name: command
+
+report:
+  formatters:
+    - type: text
+      layout: table
+  types:
+    APICoverage:
+      OpenAPI:
+        successCriteria:
+          minThresholdPercentage: 100
+          maxMissedEndpointsInSpec: 0
+          enforce: true
+test:
+  resiliencyTests:
+    enable: all

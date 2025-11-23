@@ -30,13 +30,21 @@ AI-Augmented Modernisation: A comprehensive Spring Boot exemplar project demonst
 - **JUnit 5** (Jupiter) - Modern testing framework
 - **Spring Boot Test** - Comprehensive testing support
 - **Testcontainers** - Docker-based integration testing
-  - Kafka module for messaging tests
+  - PostgreSQL module for database integration
   - JUnit Jupiter integration
 - **Spring Modulith Test** - Modular architecture testing
+- **Specmatic** - Contract-first API testing and external service mocking
+  - REST API virtualization for external dependencies
+  - Kafka virtualization for event-driven testing
+  - Contract validation and stub generation
+- **Cucumber Java** - BDD component testing with Gherkin scenarios
+- **k6** - Performance and load testing
+- **OWASP ZAP** - Security testing and vulnerability scanning
+- **AssertJ** - Fluent assertions for comprehensive test validation
 
 ### Development Tools
-- **Docker** - Containerization (via Testcontainers)
-- **Apache Kafka Native** - Message broker (latest version via Testcontainers)
+- **Docker** - Containerization (via Testcontainers for PostgreSQL)
+- **Specmatic** - Contract-first testing with Kafka and REST API virtualization
 
 ## Project Architecture
 
@@ -82,6 +90,68 @@ The architecture promotes:
 
    The application will start on `http://localhost:8080`
 
+## Git Hooks Quality Strategy
+
+This project uses Gradle-native Git hooks to implement automated quality checks that run at different stages of the Git workflow. By leveraging Gradle tasks, we ensure consistent cross-platform execution without external dependencies.
+
+### Quick Setup
+
+**Install Git hooks (one-time setup):**
+```bash
+# Gradle automatically installs hooks on project configuration
+./gradlew installGitHooks
+
+# Verify installation
+ls -la .git/hooks/
+
+# Manual execution for testing
+./gradlew preCommitChecks
+./gradlew prePushChecks
+```
+
+### Multi-Stage Execution
+
+**Pre-Commit Stage (< 30 seconds):**
+- **Secrets Scanning** - Gitleaks detects hardcoded secrets
+- **Code Formatting** - Spotless applies consistent formatting
+- **Basic Linting** - Fast syntax and style validation
+
+**Pre-Push Stage (2-5 minutes):**
+- **Static Analysis** - PMD, Checkstyle, SpotBugs comprehensive validation
+- **Unit Tests** - Fast test suite execution
+- **Contract Validation** - Specmatic contract compliance
+
+**Commit-Msg Stage (< 5 seconds):**
+- **Conventional Commits** - Enforce commit message standards
+- **Issue Linking** - Validate ticket references
+
+### Integration with Test Commands
+
+Git hooks integrate seamlessly with the specialized test commands:
+
+```bash
+# Git hooks automatically run during commits and pushes
+git commit -m "feat: new feature"  # Runs preCommitChecks automatically
+git push                           # Runs prePushChecks automatically
+
+# Manual hook execution
+./gradlew preCommitChecks         # Run pre-commit checks manually
+./gradlew prePushChecks           # Run pre-push checks manually
+./gradlew secretsCheck            # Run secrets scanning only
+git commit --no-verify -m "msg"   # Skip hooks for emergency fixes
+```
+
+### Developer Experience Features
+
+- **Zero Dependencies** - No Python or external framework installation required
+- **Gradle Integration** - Native IDE support and familiar build patterns
+- **Automatic Formatting** - Code is formatted automatically via Spotless
+- **Incremental Execution** - Gradle's incremental builds optimize performance
+- **Emergency Bypass** - Use `git commit --no-verify` for urgent fixes
+- **Consistent Cross-Platform** - JVM ensures identical behavior across environments
+
+See [Git Hooks Instructions](.github/instructions/git-hooks.instructions.md) for comprehensive setup and configuration details.
+
 ### Running Tests
 
 Execute the full test suite:
@@ -89,7 +159,26 @@ Execute the full test suite:
 ./gradlew test
 ```
 
-Tests use Testcontainers to spin up Docker containers for Kafka and other dependencies automatically.
+#### Specialized Test Commands
+
+```bash
+# Contract testing with Specmatic
+./gradlew testContract
+
+# Narrow integration tests with TestContainers PostgreSQL
+./gradlew testIntegration
+
+# BDD component tests with Cucumber Java
+./gradlew testComponent
+
+# Security testing with OWASP ZAP
+./gradlew testSecurity
+
+# Performance testing with k6
+./gradlew testPerformance
+```
+
+Tests leverage TestContainers for PostgreSQL and Specmatic for external service virtualization.
 
 ### Development Mode with Testcontainers
 
@@ -104,6 +193,21 @@ Run the test application starter:
 
 ```
 springboot-exemplar/
+├── .github/
+│   ├── instructions/                      # Development guidelines
+│   │   ├── springboot.instructions.md     # Spring Boot best practices
+│   │   ├── testing.instructions.md        # Testing standards
+│   │   ├── contract-testing.instructions.md # Contract-first API testing
+│   │   ├── component-testing.instructions.md # BDD component testing
+│   │   ├── performance-testing.instructions.md # k6 performance testing
+│   │   └── flyway.instructions.md         # Database migration practices
+│   └── prompts/                           # Setup automation prompts
+│       ├── setup-spring-component.prompt.md
+│       ├── setup-contract-testing.prompt.md
+│       ├── setup-component-testing.prompt.md
+│       └── setup-performance-testing.prompt.md
+├── .specify/memory/
+│   └── constitution.md                    # Project governance and architecture
 ├── src/
 │   ├── main/
 │   │   ├── java/
@@ -111,11 +215,28 @@ springboot-exemplar/
 │   │   │       └── SpringbootExemplarApplication.java
 │   │   └── resources/
 │   │       ├── application.yaml           # Application configuration
-│   │       ├── db/migration/              # Flyway migration scripts
-│   │       ├── static/                    # Static web resources
-│   │       └── templates/                 # Template files
+│   │       ├── contracts/                 # OpenAPI specifications
+│   │       └── db/migration/              # Flyway migration scripts
 │   └── test/
+│       ├── performance/                   # k6 performance tests
+│       │   ├── tests/                     # Test scenarios (smoke, load, stress)
+│       │   └── utils/                     # Test utilities and helpers
+│       ├── resources/
+│       │   ├── component/                 # Component test resources
+│       │   ├── isolation/                 # Shared test resources
+│       │   └── specmatic.yaml             # Specmatic configuration
 │       └── java/
+│           ├── component/                 # BDD component tests
+│           │   ├── ComponentTestRunner.java
+│           │   ├── ComponentTestBase.java
+│           │   ├── steps/                 # Cucumber step definitions
+│           │   └── hooks/                 # Test hooks
+│           ├── isolation/                 # Shared test scaffolding
+│           │   ├── IsolationTestApplication.java
+│           │   └── IsolationTestConfiguration.java
+│           ├── contract/                  # Contract-only scaffolding
+│           │   ├── ContractTestApplication.java
+│           │   └── ContractTestConfiguration.java
 │           └── com/humansreadcode/springboot_exemplar/
 │               ├── SpringbootExemplarApplicationTests.java
 │               ├── TestcontainersConfiguration.java
@@ -127,34 +248,59 @@ springboot-exemplar/
 
 ### Key Directories
 
-- **`src/main/java`** - Application source code
+- **`src/main/java`** - Application source code with Spring Modulith architecture
+- **`src/main/resources/contracts`** - OpenAPI specifications for contract-first development
 - **`src/main/resources/db/migration`** - Database migration scripts managed by Flyway
-- **`src/test/java`** - Test code with Testcontainers configuration
-- **`gradle/wrapper`** - Gradle wrapper for consistent builds
+- **`src/test/performance`** - k6 performance and load testing scripts
+- **`src/test/java/component`** - BDD component tests with Cucumber Java
+- **`src/test/java/isolation`** - Shared test scaffolding (component/performance/security)
+- **`src/test/java/contract`** - Contract-only test scaffolding with Specmatic
+- **`.github/instructions`** - Comprehensive development guidelines and standards
+- **`.github/prompts`** - Automated setup prompts for development workflows
+- **`.specify/memory/constitution.md`** - Project governance and architectural principles
 
 ## Key Features
 
 - **RESTful API** - Build robust REST services with Spring Web
-- **Data Persistence** - JPA/Hibernate integration with Spring Data
+- **Data Persistence** - JPA/Hibernate integration with Spring Data and PostgreSQL
 - **Database Migrations** - Version-controlled schema changes with Flyway
 - **Event-Driven Architecture** - Kafka-based messaging with Spring Modulith events
 - **Modular Design** - Spring Modulith for maintainable modular monolith architecture
-- **Container-Ready** - OCI image support for cloud deployment
-- **Comprehensive Testing** - Integration testing with Testcontainers
+- **Contract-First Development** - OpenAPI specifications with Specmatic validation
+- **BDD Component Testing** - Cucumber Java with Gherkin scenarios for business validation
+- **Performance Testing** - k6 load testing with realistic database scenarios
+- **Comprehensive Testing** - Multi-layer testing strategy with proper scaffolding separation
+- **Container-Ready** - OCI image support with Testcontainers for development and testing
 
 ## Development Workflow
 
 ### Building the Project
 
 ```bash
-# Clean build
+# Clean build with all tests
 ./gradlew clean build
 
 # Build without tests
 ./gradlew build -x test
 
+# Build with specific test types
+./gradlew build -x testPerformance -x testSecurity  # Skip long-running tests
+
 # Create OCI image
 ./gradlew bootBuildImage
+```
+
+### Comprehensive Testing Workflow
+
+```bash
+# Full testing pipeline (recommended for CI/CD)
+./gradlew clean testContract testIntegration testComponent test
+
+# Development testing (fast feedback)
+./gradlew test testContract
+
+# Pre-release testing (comprehensive validation)
+./gradlew test testContract testIntegration testComponent testSecurity testPerformance
 ```
 
 ### Database Migrations
@@ -168,13 +314,29 @@ Database schema changes are managed through Flyway migrations:
 
 ### Testing Strategy
 
-The project uses a multi-layered testing approach:
+The project implements a comprehensive 6-layer testing pyramid with standardized scaffolding:
 
-- **Unit Tests** - Fast, isolated component tests
-- **Integration Tests** - Full Spring context with Testcontainers
-- **Module Tests** - Spring Modulith architectural validation
+#### Test Architecture
+- **Contract Testing** - Specmatic-based API validation with `ContractTestApplication` (contract-only)
+- **BDD Component Testing** - Cucumber Java business scenarios with `IsolationTestApplication` (shared)
+- **Unit Tests** - Fast, isolated component tests with Spring Boot Test
+- **Integration Tests** - Focused integration with Testcontainers PostgreSQL
+- **Performance Testing** - k6 load testing with real database scenarios
+- **Security Testing** - OWASP ZAP vulnerability scanning and penetration testing
+- **Module Tests** - Spring Modulith architectural validation and event testing
 
-All tests leverage Testcontainers for realistic backing services without manual setup.
+#### Test Scaffolding Separation
+- **ContractTestApplication** - Exclusive to contract testing with mocked services
+- **IsolationTestApplication** - Shared by component, performance, and security testing with real services
+- **Standardized Directory Structure** - Maven/Gradle conventions with proper resource organization
+- **Gradle Test Tasks** - Specialized commands for each test type with proper isolation
+
+#### External Dependencies
+- **Testcontainers PostgreSQL** - Real database for integration and performance testing
+- **Specmatic Virtualization** - Contract-based mocking for external REST APIs and Kafka events
+- **k6 Performance Scripts** - Load testing with realistic user scenarios and database volumes
+
+All testing follows contract-first principles with OpenAPI specifications driving development.
 
 ## Coding Standards
 
@@ -198,29 +360,54 @@ All tests leverage Testcontainers for realistic backing services without manual 
 
 ### Test Configuration
 
-The `TestcontainersConfiguration` class provides:
-- Kafka container setup with `apache/kafka-native:latest`
-- Automatic service connection via `@ServiceConnection`
-- Reusable test infrastructure
+The test infrastructure provides:
+- **TestContainers PostgreSQL** - Real database for integration testing with `@ServiceConnection`
+- **Specmatic Kafka Virtualization** - Contract-based Kafka event mocking and validation
+- **Specmatic REST Stubs** - External API mocking with contract validation
+- **Reusable Test Infrastructure** - Shared scaffolding across test types
 
 ### Running Specific Tests
 
 ```bash
-# Run all tests
+# Run all standard tests (unit + integration)
 ./gradlew test
 
-# Run specific test class
-./gradlew test --tests SpringbootExemplarApplicationTests
+# Run contract tests with Specmatic validation
+./gradlew testContract
 
-# Run tests with detailed output
-./gradlew test --info
+# Run narrow integration tests with real dependencies
+./gradlew testIntegration
+
+# Run BDD component tests with Cucumber scenarios
+./gradlew testComponent
+
+# Run security testing with OWASP ZAP
+./gradlew testSecurity
+
+# Run performance testing with k6 load tests
+./gradlew testPerformance
+
+# Run smoke tests only (subset of performance tests)
+./gradlew smokeTest
+
+# Run Spring Modulith architectural verification
+./gradlew test --tests "*ModularityTests"
+
+# Run specific test class with detailed output
+./gradlew test --tests SpringbootExemplarApplicationTests --info
 ```
 
 ### Testing Best Practices
-- Use Testcontainers for integration tests requiring external services
-- Keep unit tests fast and isolated
-- Leverage Spring Modulith test support for architectural validation
-- Review and update Docker image tags to match production versions
+- **Contract-First Development** - Define OpenAPI specs and Kafka event schemas before implementation
+- **Use Proper Test Scaffolding** - ContractTestApplication for contracts only, IsolationTestApplication for shared testing
+- **Testcontainers for PostgreSQL Only** - Use Specmatic virtualization for external REST/Kafka dependencies
+- **Specmatic Event Testing** - Contract-based Kafka event validation and mocking
+- **BDD for Business Logic** - Write Cucumber scenarios in business language for component testing
+- **Performance Validation** - Use k6 with real database loads to validate performance requirements
+- **Keep Unit Tests Fast** - Isolated component tests under 100ms execution time
+- **Spring Modulith Validation** - Verify module boundaries and event flows in dedicated tests
+- **Standardized Directory Structure** - Follow Maven/Gradle conventions for all test resources
+- **Event-Driven Testing** - Use Scenario API for testing cross-module event communication
 
 ## Contributing
 
@@ -255,7 +442,6 @@ For further reference, please consider the following:
 ### Guides
 - [Accessing Data with JPA](https://spring.io/guides/gs/accessing-data-jpa/)
 - [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service/)
-- [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
 - [Building REST Services with Spring](https://spring.io/guides/tutorials/rest/)
 
 ## License

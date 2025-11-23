@@ -27,6 +27,8 @@ This project follows modern Spring Boot best practices with a focus on:
 - [Spring Boot Guidelines](instructions/springboot.instructions.md)
 - [Java Development Standards](instructions/java.instructions.md)
 - [Spring Modulith Architecture](instructions/spring-modulith.instructions.md)
+- [Contract Testing Guidelines](instructions/contract-testing.instructions.md)
+- [Performance Testing Guidelines](instructions/performance-testing.instructions.md)
 - [Flyway Migration Practices](instructions/flyway.instructions.md)
 - [Testing Best Practices](instructions/testing.instructions.md)
 - [Security Guidelines](instructions/security.instructions.md)
@@ -34,6 +36,9 @@ This project follows modern Spring Boot best practices with a focus on:
 ## Available Prompts
 
 - [Setup Spring Boot Component](prompts/setup-spring-component.prompt.md)
+- [Setup Contract Testing](prompts/setup-contract-testing.prompt.md)
+- [Setup Performance Testing](prompts/setup-performance-testing.prompt.md)
+- [Setup Component Testing](prompts/setup-component-testing.prompt.md)
 - [Write Tests](prompts/write-tests.prompt.md)
 - [Create Migration](prompts/create-migration.prompt.md)
 - [Code Review](prompts/code-review.prompt.md)
@@ -42,9 +47,7 @@ This project follows modern Spring Boot best practices with a focus on:
 
 ## Specialized Chat Modes
 
-- [Architecture Planning](chatmodes/architect.chatmode.md)
-- [Code Review Mode](chatmodes/reviewer.chatmode.md)
-- [Debugging Assistant](chatmodes/debugger.chatmode.md)
+*Chat modes to be created as needed for specialized workflows*
 
 ## Build Commands
 

@@ -257,14 +257,22 @@ void should_complete_order_creation_within_time_limit() {
 
 Create tests in appropriate packages:
 ```
-src/test/java/com/humansreadcode/springboot_exemplar/
-├── {domain}/
-│   ├── {Domain}ControllerTest.java
-│   ├── {Domain}ServiceTest.java
-│   ├── {Domain}RepositoryTest.java
-│   └── {Domain}IntegrationTest.java
-└── testdata/
-    └── {Domain}TestDataFactory.java
+src/test/
+├── java/
+│   ├── {domain}/
+│   │   ├── {Domain}ControllerTest.java
+│   │   ├── {Domain}ServiceTest.java
+│   │   ├── {Domain}RepositoryTest.java
+│   │   └── {Domain}IntegrationTest.java
+│   ├── isolation/                        # Shared test scaffolding
+│   │   ├── IsolationTestApplication.java
+│   │   └── IsolationTestConfiguration.java
+│   └── contract/                         # Contract-only scaffolding
+│       ├── ContractTestApplication.java
+│       └── ContractTestConfiguration.java
+└── resources/
+    └── testdata/
+        └── {Domain}TestDataFactory.java
 ```
 
 Ensure all tests are fast, reliable, isolated, and provide clear feedback when they fail.

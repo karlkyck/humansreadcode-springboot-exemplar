@@ -100,11 +100,13 @@ description: "Performance optimization guidelines for Spring Boot applications"
 
 ## Testing Performance
 
-- Use performance tests for critical paths
-- Mock external dependencies in tests
-- Use test slices to reduce test execution time
-- Optimize Testcontainers usage
-- Profile test execution times
+- Use k6 for load testing, stress testing, and performance validation
+- Implement smoke tests for every API endpoint
+- Create load tests that simulate realistic usage patterns
+- Use stress tests to find system breaking points
+- Mock external dependencies or use dedicated test instances
+- Profile application performance under load
+- Set up continuous performance testing in CI/CD pipeline
 
 ## Deployment Performance
 
