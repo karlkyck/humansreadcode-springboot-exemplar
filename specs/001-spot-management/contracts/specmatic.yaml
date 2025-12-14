@@ -1,0 +1,28 @@
+version: 2
+contracts:
+  - local:
+      provides:
+        - specs/001-spot-management/contracts/spots-api.yaml
+
+environments:
+  test:
+    baseurls:
+      spots-api: http://localhost:8080
+    variables:
+      auth_token: "test-token"
+
+report:
+  formatters:
+    - type: text
+      layout: table
+  types:
+    APICoverage:
+      OpenAPI:
+        successCriteria:
+          minThresholdPercentage: 90
+          maxMissedEndpointsInSpec: 0
+          enforce: true
+
+test:
+  resiliencyTests:
+    enable: all

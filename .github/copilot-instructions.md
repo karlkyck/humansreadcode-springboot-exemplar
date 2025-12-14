@@ -72,3 +72,10 @@ This project follows modern Spring Boot best practices with a focus on:
 - Write comprehensive tests with Testcontainers
 - Use Flyway for all database schema changes
 - Implement proper error handling and logging
+
+## Active Technologies
+- Java 21 with Spring Boot 3.5.7 + Spring Modulith 1.4.4, Spring Data JPA, Spring Kafka (planned future), Spring Security (001-spot-management)
+- PostgreSQL with PostGIS for geospatial data, Flyway for migrations (initial table + indexes) (001-spot-management)
+
+## Recent Changes
+- 001-spot-management: Added Java 21 with Spring Boot 3.5.7 + Spring Modulith 1.4.4, Spring Data JPA, Spring Kafka (planned future), Spring Security
